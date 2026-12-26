@@ -1012,6 +1012,208 @@ html{background:#071631}
 .stage .chain .blocklet{min-width:min-content}
 @media(max-width:370px){.chain .blocklet b{font-size:12px;padding:6px 3px}.stage .chain{gap:4px}}
 @media(max-width:540px){.stage .chain.packed{gap:2px;--mini:clamp(23px,8.2vw,34px)}.stage .packed .blocklet b{padding-inline:3px}}
+
+.activity{--ice:#8afafa;--shine:#b0ffdd;--tile:linear-gradient(180deg,#315782,#233f69);--edge:#07142d}
+.how,.taskActions,.counterBox,.slideTime,.clockInput,.singleInput,.spellLine,.tray>div,.herdLine,.scoreFields,.copyGrid,.routeControls,.arrows,.trail,.loopTest{display:flex;align-items:center;justify-content:center}
+.how{gap:14px;justify-content:space-between;padding:1px 0 12px;color:#cfe6ff;font-size:17px;font-weight:450;line-height:1.32}
+.how span{text-wrap:pretty}
+.resetWork{width:39px;height:38px;flex-shrink:0;font:700 25px/1 Arial;background:#1a3761;border:2px solid #40638f;color:#c1efff;box-shadow:0 2px #07142f}
+.resetWork:hover{color:white;filter:brightness(1.25)}
+.taskActions{justify-content:space-between;gap:12px;padding:17px 0 21px}
+.taskActions .hint{min-width:0}
+.taskActions .primary:disabled{background:linear-gradient(#415d7e,#2c486b);box-shadow:inset 0 2px #547394,inset 0 -4px #192e4e,0 2px #07142c;text-shadow:0 2px #0e2542;color:#b5cce4;cursor:default;filter:none}
+#workpad{position:relative;isolation:isolate;border:2px solid var(--edge);background-color:#0b1c38;background-image:linear-gradient(90deg,#559acd14 1px,transparent 1px),linear-gradient(180deg,#559acd14 1px,transparent 1px),radial-gradient(ellipse at 50% 140%,#197eb266,transparent 81%);background-size:22px 22px,22px 22px,100% 100%;box-shadow:inset 0 2px #203766,0 2px #304972;padding:20px}
+.confirmed #workpad{border-color:var(--green)}
+.incorrectMove #workpad{border-color:#ff7f77;animation:shake .3s ease}
+.tile{display:grid;place-items:center;align-content:center;position:relative;user-select:none;-webkit-touch-callout:none;min-width:0;gap:7px;line-height:1.2;font-size:17px;color:#fff;cursor:pointer;background:var(--tile,linear-gradient(180deg,#315782,#233f69));box-shadow:inset 0 2px #628cc0,inset 0 -4px #142b4b,0 2px #051028;border:2px solid #0a162b;padding:10px 8px 13px;font-weight:550;transition:background .15s,filter .15s,box-shadow .15s,opacity .18s,transform .15s}
+.tile[disabled]{opacity:.28;cursor:default}
+.tile[aria-pressed=true],.tile.erase{background:linear-gradient(#1b6567,#16434e);box-shadow:inset 0 2px #509c98,inset 0 -3px #0f383b,0 2px #071328;border-color:#59e1d1;color:#c5fff3}
+.tile:active:not(:disabled){transform:translateY(2px)}
+@media(hover:hover){.tile:hover:not(:disabled){border-color:#ffc363;filter:brightness(1.18)}}
+.tile:focus-visible,.entryBox:focus{outline:3px solid #ffdb79;outline-offset:1px;z-index:1}
+.spelling{display:grid;gap:14px;max-width:calc(var(--chars)*74px);margin:auto}
+.spellLine{display:grid;grid-template-columns:repeat(var(--chars),minmax(0,1fr));gap:7px}
+.spellLine>*{width:100%;height:clamp(50px,7.1vh,70px);font:20px var(--pixel);padding:4px 0 0 3px}
+.blank{border:2px dashed #3f6393;background:#071731}
+.blank.nextLetter{border-color:#ffce5c;background:#433422;box-shadow:0 0 15px #f4ba4029}
+.letterKey:disabled{color:transparent}
+.tile.erase{animation:appearPic .21s both}
+.slotRow,.bank,.treasure{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.sorting .tile,.lift.tile,.treasure .tile{--mini:clamp(42px,5.7vh,65px);font-size:16px;gap:6px;min-height:calc(var(--mini) + 52px)}
+.destination small{font-weight:550;color:#afdefc;line-height:1.1;font-size:14px}
+.slotRow .destination{border:2px dashed #54769f;background:#0a1934;box-shadow:inset 0 3px #061026;min-height:calc(var(--mini) + 74px)}
+.slotRow .destination[data-piece]{border:2px solid #50d6bf;background:#103e4d;box-shadow:inset 0 2px #317b87,inset 0 -3px #082a39}
+.destination[data-piece] small{color:#8bf9de}
+.emptySlot{display:grid;place-items:center;color:#75a7d6;font-size:32px;height:calc(var(--mini) + 24px)}
+.bank{margin-top:13px}
+[data-piece],[data-fruit]{touch-action:none;cursor:grab}
+.carried{opacity:.27}
+.lift.tile{position:fixed;pointer-events:none;z-index:8;transform:rotate(5deg) scale(1.04);opacity:.97;text-shadow:0 1px #0b1628;color:#fff8ce;box-shadow:0 12px 25px #0009,inset 0 2px #7f9ec4;border-color:#ffcc55;min-height:0}
+.dropOver,.slotRow .destination.dropOver{background:#5b4624!important;outline:2px solid #ffd370;border-color:#ffca66!important}
+.pickGroup{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pickGroup .tile{display:flex;text-align:left;justify-content:flex-start;gap:12px;min-height:66px;padding:10px 14px 13px}
+.switchItem b{flex:0 0 26px;height:26px;display:grid;place-items:center;font-size:21px;border:2px solid #7495ba;background:#0b1c38;line-height:1}
+.switchItem[aria-pressed=true] b{color:#82ffcc;border-color:currentColor}
+.redact .switchItem:first-child{grid-column:span 2;color:#ffdd92}
+.redact .switchItem[aria-pressed=true]{color:#ffbfbd;border-color:#e68291;background:#4b2744;box-shadow:inset 0 2px #924565}
+.redact .switchItem[aria-pressed=true] span{text-decoration:line-through}
+.redact .switchItem[aria-pressed=true] b{color:#ff9789}
+.pockets{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.tray{display:grid;gap:10px;text-align:center;padding:11px 6px 16px;color:#cbe1ff;background:#152845;border:2px solid #385680}
+.tray[data-tray="1"]{background:#133c50;color:#8effd9;border:2px dashed #60b5ad}
+.tray>div{gap:6px;min-height:calc(var(--m) + 14px)}
+.pockets,.tile.fruit{--m:clamp(45px,6.6vh,66px);--mini:var(--m)}
+.tile.fruit{padding:5px;border:none;background:none;box-shadow:none}
+.tray>div:empty:after{content:'+';font-size:34px;color:#75a7d6}
+.clockInput,.singleInput,.slideTime,.counterBox,.scoreFields,.herdLine{gap:16px}
+.clockInput,.singleInput,.counterBox{font-size:20px;color:#c8e8ff}
+.entryBox,.amount{display:block;color:#a1fff1;background:#07152d;border:2px solid #62afdb;box-shadow:inset 0 4px #020d20,0 2px #243d57;padding:10px 6px 8px;height:63px;width:132px;font:22px/1.1 var(--pixel);text-align:center;caret-color:#ffcd62;border-radius:0}
+.entryBox::placeholder{color:#7d9abb}
+.word .entryBox{width:min(100%,390px);font:600 24px var(--text);padding:5px}
+.clockInput .entryBox{width:96px}
+.slideTime label{display:grid;gap:6px;justify-items:center;flex:0 1 415px;min-width:0}
+.slideTime output,.amount{font:18px/1.4 var(--pixel);color:#92fff1}
+input[type=range]{width:100%;margin:0;accent-color:#ffd168;cursor:pointer;height:36px}
+.less,.more,.arrows .tile{flex:none;padding:0;width:56px;height:55px;font:bold 29px/1 Arial}
+.amount{display:grid;place-items:center;width:76px;height:55px}
+.preview{height:55px;min-width:118px;color:#ffdf91}
+.loopTest{gap:20px;--mini:70px}
+.loopTest>div{display:grid;grid-template-columns:repeat(3,auto);gap:10px}
+.loopTest b{color:#93fff0;animation:snowIn .36s calc(var(--d)*.29s) backwards}
+.flying .mini{animation:liftDeer .85s alternate ease-in-out infinite}
+@keyframes liftDeer{to{transform:translate(4px,-12px) rotate(-13deg);filter:drop-shadow(0 10px 6px #56e8ff66)}}
+.scoreFields{gap:clamp(8px,2.1vw,22px)}
+.scoreFields label{display:grid;justify-items:center;align-items:center;grid-template-rows:var(--mini) 1fr auto;--mini:58px;gap:7px;font-size:17px;color:#96f4ff}
+.scoreFields .entryBox{width:106px;height:55px;font-size:19px}
+#theatre.steering{--u:clamp(47px,6.3vh,59px);height:calc(var(--u)*3 + 24px);gap:25px}
+.iceBlock{height:90%;width:90%;background:repeating-linear-gradient(130deg,#4082c5 0 10px,#78cfee 10px 17px,#3175b7 17px 23px);border:3px solid #96e5ff;box-shadow:inset 0 -3px #285784}
+.matrix>span.walked .mini{opacity:.25}
+.botStatus{font-size:16px;color:#b7fff1;white-space:pre}
+.mode-route #workpad{padding:13px}
+.routeControls{gap:18px;flex-wrap:wrap}
+.trail,.arrows{gap:6px}
+.trail b{font:600 23px/1 Arial;background:#142e57;color:#a9edff;width:37px;height:42px;display:grid;place-items:center;border:1px solid #395c8b}
+.arrows .rewind{margin-left:7px;color:#ffde74}
+.copyGrid{gap:clamp(20px,7vw,100px)}
+.copyGrid h3{text-align:center;font-size:16px;color:#a9d8fa;margin-bottom:8px;font-weight:500}
+.copyGrid section:last-child h3{color:#8dfadc}
+.canvas5{display:grid;grid-template-columns:repeat(5,clamp(29px,4.6vh,45px));gap:3px}
+.canvas5 i,.paint.tile{aspect-ratio:1;width:100%;background:#213d62;box-shadow:inset 0 2px #3a5781,inset 0 -2px #182f52;border:0;padding:0}
+.paint.tile{border:1px solid #5584ac}
+.canvas5 .shade1,.canvas5 .paint[aria-pressed=true]{background:#b4faff;box-shadow:inset 2px 2px white,inset -2px -2px #51c2e9,0 0 11px #79f8ff70}
+.herdLine .tile,.treasure .tile{--mini:clamp(54px,7.4vh,74px)}
+.treasure .tile{font-size:18px;gap:10px}.treasure strong{color:#ffda8b;font:17px var(--pixel)}
+.submitted{color:#ffcdc2;font-size:15px;overflow-wrap:anywhere}
+@media(min-width:701px) and (max-height:790px){
+ #workpad{padding:13px}
+ .how{font-size:16px;padding-bottom:8px}
+ .taskActions{padding-block:12px 15px}
+ .pickGroup .tile{min-height:58px}
+ .slotRow .destination{min-height:99px}
+ .sorting .tile{--mini:38px;gap:5px}
+ .herdLine,.counterBox{gap:10px}
+ .mode-route #workpad{padding:10px}
+}
+@media(max-width:850px){
+ .herdLine{gap:8px}.herdLine .tile{--mini:49px}
+ .counterBox{gap:10px;font-size:17px}
+ .slotRow,.bank{gap:8px}
+ .taskActions .hint{min-width:auto}
+}
+@media(max-width:700px){
+ .how{font-size:15px;gap:8px;padding-bottom:10px}
+ #workpad{padding:13px 10px}
+ .taskActions{padding:14px 0 17px}
+ .tile{font-size:15px}
+ .lift.tile,.sorting .tile{padding:8px 4px 11px;--mini:41px;font-size:14px}
+ .slotRow .destination{min-height:107px}
+ .slotRow,.bank,.treasure{gap:6px}
+ .bank{margin-top:8px}
+ .spellLine{gap:4px}.spellLine>*{font-size:16px;height:48px}
+ .pickGroup{grid-template-columns:1fr;gap:7px}
+ .pickGroup .tile{min-height:49px;padding:8px 10px 10px}
+ .redact .switchItem:first-child{grid-column:auto}
+ .switchItem b{flex-basis:22px;height:22px;font-size:17px}
+ .slideTime,.counterBox,.singleInput,.clockInput{gap:10px}
+ .counterBox{flex-wrap:wrap}
+ .counterBox .tile,.amount{width:47px;height:48px}
+ .preview{min-width:92px}
+ .herdLine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .herdLine .tile{--mini:43px;padding:5px 3px 8px;gap:2px}
+ .treasure .tile{--mini:49px;font-size:15px;gap:9px}
+ .scoreFields .entryBox{width:72px;font-size:16px;height:48px}
+ .scoreFields label{--mini:42px;gap:5px}
+ .scoreFields{gap:6px}
+ .copyGrid{gap:18px}
+ .canvas5{grid-template-columns:repeat(5,clamp(21px,6.9vw,36px));gap:2px}
+ .pockets,.tile.fruit{--m:34px}
+ .pockets{gap:8px}
+ .tray>div{gap:3px}
+ .tray{padding:8px 3px}
+ .routeControls{gap:10px}
+ #theatre.steering{--u:43px;height:178px;flex-direction:column;gap:9px}
+ .trail b{width:32px;height:34px}
+ .arrows .tile{width:45px;height:46px;font-size:25px}
+ .botStatus{font-size:14px}
+ .loopTest{--mini:46px;gap:10px}
+ .loopTest>div{gap:5px;font-size:14px}
+}
+@media(max-width:500px){
+ .taskActions{gap:5px}
+ .taskActions .primary{padding:0 13px;font-size:15px;gap:7px}
+ .taskActions .hint{font-size:14px;gap:3px}
+ .taskActions svg.icon{width:20px}
+ .slotRow .destination{min-height:119px}
+ .slotRow .destination small{font-size:12px}
+ .slotRow,.bank{gap:4px}
+ .sorting .tile,.lift.tile{gap:5px;font-size:13px}
+ .mode-slots #workpad,.mode-word #workpad,.mode-draw #workpad,.mode-score #workpad{padding:10px 5px}
+ .scoreFields .entryBox{width:clamp(51px,17vw,72px);font-size:15px;padding-inline:0}
+ .spellLine>*{font-size:14px;padding-inline:1px}
+ .entryBox{font-size:19px;height:53px}
+ .resetWork{width:34px;height:35px;font-size:22px}
+ .herdLine .tile{--mini:42px}
+ .how{font-size:14px}
+ .clockInput,.singleInput{font-size:17px}
+ .copyGrid{gap:12px}
+ .copyGrid h3{font-size:13px}
+ .pockets{grid-template-columns:1fr}
+ .tray{gap:3px;font-size:15px}
+ .pockets,.tile.fruit{--m:42px}
+ .counterBox>span:first-child{width:100%;text-align:center}
+ .counterBox{gap:7px;font-size:15px}
+ .counterBox .tile,.amount{width:43px;padding-inline:4px}
+ .slideTime{gap:8px}
+ .slideTime .tile{width:44px;height:48px}
+ .slideTime output{font-size:15px}
+ .loopTest>div{font-size:13px}
+}
+@media(max-width:370px){
+ .tile.piece,.tile.destination,.tile.lift{font-size:12px;padding-inline:1px}
+ .taskActions .primary{padding-inline:9px;font-size:14px;gap:5px}
+ .taskActions .hint{font-size:13px}
+ .mode-route #workpad{padding:9px 3px}
+ .arrows .tile{width:40px;height:44px}
+ .trail,.arrows{gap:4px}
+ .how{font-size:13px}
+ .treasure .tile{--mini:41px;font-size:13px}
+ .copyGrid{gap:7px}
+ .canvas5{grid-template-columns:repeat(5,6.65vw)}
+ .copyGrid h3{font-size:12px}
+ .pickGroup .tile{font-size:14px}
+}
+.canvas5 .paint{touch-action:none;cursor:crosshair}
+.canvas5 .paint:active:not(:disabled){transform:none}
+@media(min-width:701px) and (max-height:740px){
+ .panel:has(.activity) .scene{padding-block:11px}
+ .panel:has(.activity) .artBox{width:93px}
+ .panel:has(.activity) .stage{margin-bottom:10px}
+ .activity .how{font-size:15px}
+ .activity .taskActions{padding-block:9px 13px}
+}
+@media(min-width:701px) and (min-height:741px) and (max-height:910px){
+ .panel:has(.activity) .scene{padding-block:clamp(12px,1.9vh,18px)}
+}
 </style>
 </head>
 <body>
@@ -1564,7 +1766,7 @@ function stageMarkup(q,solved=false){
   case 'race': return '<div class="road"></div><div class="finishLine"></div><div class="racers">'+['Байт','Пингвин','Гусь'].map((name,i)=>'<div class="racer" data-lane="'+i+'"><span class="slot">'+(i===0?'<span class="flame"></span>':'')+chip([26,33,0][i])+'</span><b>'+name+'</b></div>').join('')+'</div>';
   case 'pattern':return '<div class="ribbon">'+repeat(14,i=>'<div style="--d:'+i+'">'+(i<6||solved?chip([34,35,28][i%3]):'<b>?</b>')+'<em>'+(i+1)+'</em></div>')+'</div>';
   case 'robots':return '<div class="robotwork">'+[26,27].map(pic=>'<div>'+repeat(solved?8:4,i=>'<span style="--d:'+i+'">'+chip(pic)+'</span>')+'</div>').join('')+'</div><b class="minutes">5 мин</b>';
-  case 'vacuum':return '<div class="matrix">'+repeat(15,i=>'<span>'+({0:chip(24),4:chip(4),10:chip(25),12:chip(29)})[i]+'</span>').replaceAll('undefined','')+'<div id="bot">'+sprite(26)+'</div></div><div class="directions">'+moves.map(c=>'<b>'+c+'</b>').join('')+'</div>';
+  case 'vacuum':return '<div class="matrix">'+repeat(15,i=>'<span>'+({1:chip(35),7:'<i class="iceBlock"></i>',8:chip(35),12:chip(29)})[i]+'</span>').replaceAll('undefined','')+'<div id="bot">'+sprite(26)+'</div></div><div class="directions">'+moves.map(c=>'<b>'+c+'</b>').join('')+'</div>';
   case 'balls':return '<div class="ballrow">'+(solved?[0,1,2,0]:[0,1,2]).map((n,i)=>'<div style="--d:'+i+'" class="color'+n+'">'+chip(34)+'<b>'+(solved?i+1:'× 5')+'</b></div>').join('')+'</div>';
   case 'pixels':return '<div class="flakeGrid">'+pixelRows.map((row,i)=>'<div style="--d:'+i+'">'+[...row].map(s=>'<i class="shade'+s+'"></i>').join('')+(solved?'<b>'+[3,1,5,1,3][i]+'</b>':'')+'</div>').join('')+'</div>'+(solved?'<b class="pixelcount">= 13</b>':'');
   case 'animals':return solved?'<div class="animalRow">'+[33,30,33,33,30,33].map((n,i)=>'<div style="--d:'+i+'">'+chip(n)+'<b>'+(n===33?'2':'4')+'</b></div>').join('')+'</div>':seq([33,'6 голов','16 ног',30]);
@@ -1582,6 +1784,7 @@ let tasks=[];
 function stopDemo(){for(const t of tasks)clearTimeout(t);tasks=[]}
 function demo(q,instant=false){
  stopDemo();drawStage(q);
+ $('theatre').hidden=false;
  const root=$('theatre'),all=sel=>root.querySelectorAll(sel),find=sel=>root.querySelector(sel);
  const after=(ms,cb)=>{
   if(!effects.active||instant)cb();
@@ -1618,6 +1821,364 @@ function demo(q,instant=false){
  }
 }
 
+// Activities share scoring, progress and the replayable solution with the quiz.
+function challenge(n,task,instruction,opts={}){
+ const q=questions[n-1];
+ const {answer,...rest}=opts;
+ if(answer)q.a[q.correct]=answer;
+ Object.assign(q,{task,instruction,...rest});
+}
+challenge(2,'word','Собери слово из букв. Нажми на букву в ответе, чтобы вернуть её.',{letters:'НОКЫБЕИР',compact:true});
+challenge(3,'slots','Перетащи гонщиков на места или нажми на гонщика и на место.',{
+ items:['Пингвин','Гусь','Байт'],pics:[33,0,26],targets:['1 место','2 место','3 место'],key:[1,2,0],
+ answer:'1. Гусь → 2. Байт → 3. Пингвин',compact:true,
+ text:'Михаил «Байт» обогнал пингвина, который шёл вторым. Первым финишировал гусь. В каком порядке финишировали все трое?'});
+challenge(4,'multi','Отметь два правила для надёжного пароля.',{
+ text:'Мирослава защищает игру про снежного кота. Какие два совета ей пригодятся?',
+ items:['Взять несколько случайных слов','Добавить свой год рождения','Придумать отдельный пароль для игры','Скопировать пароль от почты'],key:[0,2],
+ answer:'Длинный пароль из случайных слов, уникальный для игры',compact:true});
+challenge(5,'entry','Впиши название профессии одним словом.',{format:'word',value:'тьютор',placeholder:'Слово'});
+challenge(6,'slots','Расставь последние три огонька. Перетащи их или выбери огонёк и место.',{
+ text:'Богдан зациклил гирлянду по схеме «шар, звезда, снежинка». Помоги зажечь огоньки с 12-го по 14-й.',
+ items:['Шар','Звезда','Снежинка'],pics:[34,35,28],targets:['№ 12','№ 13','№ 14'],key:[2,0,1],
+ tip:'Каждая полная тройка заканчивается снежинкой. Сколько таких троек в первых 12 огоньках?',
+ answer:'12 — снежинка, 13 — шар, 14 — звезда',compact:true,details:'Порядок повторяется с первого огонька.'});
+challenge(8,'word','Нажимай на буквы по порядку, чтобы собрать слово.',{letters:'РЙТСПА',compact:true});
+challenge(9,'pocket','Перетащи в карман столько мандаринов, сколько осталось. Можно просто нажимать.',{
+ text:'Илья взял из вазы с 12 мандаринами три и спрятал в карман. Один из этих трёх он съел. Сколько осталось в кармане?',
+ compact:true,answer:'2 мандарина'});
+challenge(11,'entry','Впиши количество шаров.',{value:6,unit:'шт.'});
+challenge(12,'slider','Передвинь бегунок и выбери время в минутах.',{value:5});
+challenge(13,'redact','Нажми на строки с личными данными, чтобы скрыть их. Проверь, что поздравление осталось.',{
+ text:'Максим хочет опубликовать открытку в открытой галерее. Что нужно убрать перед отправкой?',
+ items:['С Новым годом!','Мой телефон','Мой адрес','СнежныйКактус','Моё расписание'],key:[1,2,4],compact:true,
+ answer:'Скрыть телефон, домашний адрес и расписание',details:'На карточке есть поздравление, ник, телефон, адрес и расписание.'});
+challenge(14,'route','Управляй роботом стрелками. Один шаг — одна клетка. Синий лёд непроходим.',{
+ text:'Михаил «Байт» отправил робота за мандарином. За 6 шагов собери обе звезды и закончи путь на мандарине.',
+ details:'Поле 5 × 3. Старт во втором столбце второго ряда. Звёзды во втором столбце первого ряда и четвёртом столбце второго ряда. В центре лёд. Мандарин в третьем столбце нижнего ряда.',
+ compact:true,tip:'Сначала поднимись к верхней звезде. Потом обойди лёд справа. Тебе нужно успеть за шесть шагов.',
+ answer:'↑ → → ↓ ↓ ←',why:'Первая звезда над роботом. Два шага вправо и один вниз ведут ко второй. Теперь вниз и влево — мандарин доставлен!'});
+challenge(15,'entry','Впиши наименьшее число шаров.',{value:4,unit:'шт.'});
+challenge(17,'counter','Кнопками «−» и «+» добавь ровно столько морковок, сколько не хватает.',{
+ text:'Богдан учит оленя летать в КиберВан. Для взлёта нужно хотя бы 5 морковок. Он уже съел 2 и громко икает. Сколько ещё нужно для взлёта?',
+ value:3,answer:'Ещё 3 морковки',tip:'Начни с двух и досчитай до пяти. Сколько шагов получилось?',
+ why:'Две морковки у оленя уже были. Добавляем три и получаем ровно пять. Условие выполнено. Пристегните рога!',
+ view:[30,'Съел 2','Нужно ≥ 5'],details:'Уже съедено 2. Для взлёта нужно 5 или больше.'});
+challenge(18,'time','Впиши время на часах после полуночи.',{value:'00:05'});
+challenge(20,'draw','Нажимай на клетки справа или рисуй по ним пальцем. Чтобы стереть, начни со светлой клетки.',{
+ text:'Илья рисует снежинку для новогодней игры КиберВан. Повтори рисунок слева на пустом поле справа.',
+ compact:true,answer:'Снежинка из 13 светлых пикселей',tip:'Зажги всю среднюю строку, весь средний столбец и четыре угла. Проверь каждую строку по образцу.',
+ why:'В среднем ряду и среднем столбце вместе 9 пикселей, потому что центр общий. Ещё 4 пикселя по углам — всего 13.'});
+challenge(21,'herd','Нажми на пингвина, чтобы превратить его в оленя. Повторное нажатие вернёт пингвина.',{
+ text:'Кирилл насчитал у ёлки 6 голов и 16 ног. Собери такую компанию из двуногих пингвинов и четвероногих оленей.',
+ compact:true,answer:'4 пингвина и 2 оленя'});
+challenge(23,'counter','Настрой число повторов и нажми «Запуск», чтобы испытать программу.',{
+ text:'Михаил «Пиксель» меняет цикл «всегда» у дракона. За один круг дракон дважды говорит «Хо!». Сколько кругов нужно для шести «Хо!»?',
+ value:3,loop:true,answer:'Повторить 3 раза',tip:'Раздели шесть «Хо!» на пары. Каждая пара — один круг.',
+ why:'За три круга дракон скажет «Хо!» 2 + 2 + 2 = 6 раз. Теперь даже Дед Мороз успевает перевести дух.',
+ view:[1,'За 1 круг','Хо! Хо!'],solution:[1,'Хо! Хо!','Хо! Хо!','Хо! Хо!'],details:'Один круг — два «Хо!».'});
+challenge(24,'entry','Впиши число киберонов до удвоения.',{value:12});
+challenge(26,'score','Впиши счёт после каждого предмета слева направо.',{
+ text:'Мирослава сделала игру в КиберВан. Подарок даёт 5 очков, снежок отнимает 2. В начале 0 очков. Как меняется счёт?',
+ compact:true,answer:'5 → 10 → 8 → 13'});
+challenge(27,'chest','Выбери сундук со звездой. Надпись под ним может врать!',{compact:true});
+challenge(28,'multi','Отметь два действия, которые помогут защитить аккаунт.',{
+ text:'Богдан и Илья поняли, что ввели пароль от школьной игры на поддельном сайте. Как им действовать вместе со взрослым?',
+ items:['Поменять пароль на настоящем сайте','Просто стереть историю браузера','Написать пароль в общий чат','Выйти из аккаунта на чужих устройствах'],key:[0,3],
+ answer:'Сменить пароль и завершить чужие сеансы',compact:true});
+challenge(29,'slots','Перетащи команды по порядку или нажми на команду, а потом на шаг.',{
+ items:['Закрыть крышку','Завязать бант','Положить подарок'],pics:[8,34,24],targets:['Шаг 1','Шаг 2','Шаг 3'],key:[2,0,1],
+ solution:['1. Положить подарок','2. Закрыть крышку','3. Завязать бант'],answer:'Положить подарок → закрыть крышку → завязать бант',compact:true,details:'Коробка пока открыта и пуста.'});
+
+const cleanText=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function responseText(q,p,v){return cleanText(q.task?v||q.a[p]||'—':q.a[p]);}
+const initialDraft=q=>({list:q.task==='slots'?[-1,-1,-1]:[],selected:-1,values:['','','',''],count:q.task==='slider'?1:q.loop?1:0,changed:false});
+const dirSymbols=['↑','←','↓','→'];
+const dirNames=['Вверх','Влево','Вниз','Вправо'];
+function shiftRobot(p,i){
+ const n=p+[-5,-1,5,1][i];
+ if(n===7||n<0||n>14||Math.abs(n%5-p%5)>1)return null;
+ return n;
+}
+function routeCells(d){
+ const cells=[6];
+ for(const dir of d.list)cells.push(shiftRobot(cells.at(-1),dir));
+ return cells;
+}
+const numPad=v=>String(v).padStart(2,'0');
+function checkResult(q,d){
+ const a=d.list,v=d.values,c=d.count;
+ let label='',correct=false,ready=true;
+ const exact=()=>a.length===q.key.length&&a.every(i=>q.key.includes(i));
+ switch(q.task){
+  case 'word':label=a.map(i=>q.letters[i]).join('');ready=a.length===q.letters.length;correct=label===q.a[q.correct].toUpperCase();break;
+  case 'slots':ready=!a.includes(-1);label=a.map(i=>q.items[i]).join(' → ');correct=a.every((n,i)=>q.key[i]===n);break;
+  case 'multi':case 'redact':ready=q.task==='multi'?a.length===2:a.length>0;
+   label=(q.task==='redact'?'Скрыто — ':'')+a.map(i=>q.items[i]).join(', ');correct=exact();break;
+  case 'pocket':label='В кармане — '+a.length;ready=d.changed;correct=a.length===2;break;
+  case 'entry':label=v[0].trim();ready=!!label;correct=q.format==='word'?label.toLowerCase().replace(/ё/g,'е')===q.value:+label===q.value;break;
+  case 'time':ready=v.slice(0,2).every(Boolean)&&+v[0]<24&&+v[1]<60;label=v.slice(0,2).map(numPad).join(':');correct=label===q.value;break;
+  case 'score':ready=v.every(Boolean);label=v.map(n=>Number(n)).join(' → ');correct=v.every((n,i)=>+n===+q.solution[i]);break;
+  case 'slider':label=c+' мин';correct=c===q.value;break;
+  case 'counter':label=q.loop?'Повторов — '+c:'Добавлено морковок — '+c;correct=c===q.value;break;
+  case 'route':{const cells=routeCells(d);ready=a.length===6;label=a.map(i=>dirSymbols[i]).join(' ');correct=cells.at(-1)===12&&cells.includes(1)&&cells.includes(8);break;}
+  case 'draw':{
+   const mask=pixelRows.join('');
+   const dif=[...mask].filter((bit,i)=>(bit==='1')!==a.includes(i)).length;
+   label='Зажжено пикселей — '+a.length+'. Отличий от образца — '+dif;ready=a.length>0;correct=dif===0;break;
+  }
+  case 'herd':ready=d.changed;label='Пингвинов — '+(6-a.length)+', оленей — '+a.length;correct=a.length===2;break;
+  case 'chest':ready=a.length===1;label='Сундук '+chests[a[0]];correct=a[0]===2;break;
+ }
+ return {label,correct,ready};
+}
+function submitTask(){
+ if(session.phase!=='ask'||modal.open||!current().task)return;
+ const q=current(),r=checkResult(q,session.draft);
+ if(!r.ready)return;
+ session.responses[session.ids[session.pos]]=r.label;
+ mark(r.correct?q.correct:-1,-1);
+}
+function inputBox(index,label,kind='num',size=3,placeholder='?'){
+ return '<input id="field'+index+'" class="entryBox" value="'+cleanText(session.draft.values[index])+'" data-field="'+index+'" inputmode="'+(kind==='word'?'text':'numeric')+'" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="'+size+'" aria-label="'+label+'" placeholder="'+placeholder+'">';
+}
+function taskMarkup(q,d){
+ const a=d.list,has=i=>a.includes(i);
+ const btn=(k,i,content,attrs='')=>'<button type="button" class="tile '+k+'" data-act="'+k+'" data-index="'+i+'" '+attrs+'>'+content+'</button>';
+ const pressed=i=>'aria-pressed="'+has(i)+'"';
+ const named=(idx)=>chip(q.pics[idx])+'<span>'+q.items[idx]+'</span>';
+ switch(q.task){
+  case 'word':return '<div class="spelling" style="--chars:'+q.letters.length+'"><div class="spellLine">'+repeat(q.letters.length,i=>i<a.length?btn('erase',i,q.letters[a[i]],'aria-label="Вернуть букву '+q.letters[a[i]]+'"'):'<span class="blank '+(i===a.length?'nextLetter':'')+'"></span>')+'</div><div class="spellLine">'+[...q.letters].map((c,i)=>btn('letterKey',i,c,has(i)?'disabled':'')).join('')+'</div></div>';
+  case 'slots':return '<div class="sorting"><div class="slotRow">'+q.targets.map((label,j)=>btn('destination',j,'<small>'+label+'</small>'+(a[j]<0?'<span class="emptySlot">+</span>':named(a[j])),'data-to="'+j+'" '+(a[j]<0?'':'data-piece="'+a[j]+'"')+' aria-label="'+label+', '+(a[j]<0?'пусто':q.items[a[j]])+'"')).join('')+'</div><div class="bank" data-bank="1">'+q.items.map((s,i)=>btn('piece',i,named(i),has(i)?'disabled':'data-piece="'+i+'" aria-pressed="'+(i===d.selected)+'"')).join('')+'</div></div>';
+  case 'multi':case 'redact':return '<div class="pickGroup '+q.task+'">'+q.items.map((s,i)=>btn('switchItem',i,'<b>'+(has(i)?q.task==='multi'?'✓':'×':'')+'</b><span>'+s+'</span>',pressed(i))).join('')+'</div>';
+  case 'pocket':{
+   const fruit=(idx)=>btn('fruit',idx,chip(29),'data-fruit="'+idx+'" aria-label="Мандарин '+(idx+1)+(has(idx)?', в кармане':', на столе')+'"');
+   return '<div class="pockets">'+[false,true].map((p,j)=>'<div class="tray" data-tray="'+j+'"><strong>'+(p?'Карман':'На столе')+'</strong><div>'+repeat(3,i=>has(i)===p?fruit(i):'')+'</div></div>').join('')+'</div>';}
+  case 'entry':return '<div class="singleInput '+(q.format||'num')+'">'+inputBox(0,'Твой ответ',q.format,q.format?10:3,q.placeholder||'?')+(q.unit?'<span>'+q.unit+'</span>':'')+'</div>';
+  case 'time':return '<div class="clockInput">'+inputBox(0,'Часы','num',2,'ЧЧ')+'<b>:</b>'+inputBox(1,'Минуты','num',2,'ММ')+'</div>';
+  case 'score':return '<div class="scoreFields">'+points.map((pic,i)=>'<label>'+(pic===24?chip(24):'<div class="snowball"></div>')+'<strong>'+(pic===24?'+5':'−2')+'</strong>'+inputBox(i,'Счёт после предмета '+(i+1),'num',3)+'</label>').join('')+'</div>';
+  case 'slider':return '<div class="slideTime">'+btn('less',0,'−','aria-label="На минуту меньше"')+'<label><output id="mins">'+d.count+' мин</output><input aria-label="Число минут" id="duration" type="range" min="1" max="40" value="'+d.count+'"></label>'+btn('more',0,'+','aria-label="На минуту больше"')+'</div>';
+  case 'counter':return '<div class="counterBox"><span>'+(q.loop?'Повторов':'Добавить')+'</span>'+btn('less',0,'−','aria-label="Уменьшить"')+'<output class="amount">'+d.count+'</output>'+btn('more',0,'+','aria-label="Увеличить"')+(q.loop?btn('preview',0,'▶ Запуск'):'<span class="veg" aria-label="морковок">морковок</span>')+'</div>';
+  case 'route':return '<div class="routeControls"><div class="trail">'+repeat(6,i=>'<b>'+(dirSymbols[a[i]]||'·')+'</b>')+'</div><div class="arrows">'+[1,0,2,3].map(i=>btn('stepBot',i,dirSymbols[i],'aria-label="'+dirNames[i]+'" '+(a.length>=6||shiftRobot(routeCells(d).at(-1),i)===null?'disabled':''))).join('')+btn('rewind',0,'↶','aria-label="Отменить шаг" '+(a.length?'':'disabled'))+'</div></div>';
+  case 'draw':return '<div class="copyGrid">'+['Образец','Твоя снежинка'].map((title,p)=>'<section><h3>'+title+'</h3><div class="canvas5">'+[...pixelRows.join('')].map((v,i)=>p?btn('paint',i,'',pressed(i)+' aria-label="Ряд '+(1+Math.floor(i/5))+', клетка '+(1+i%5)+'"'):'<i class="shade'+v+'"></i>').join('')+'</div></section>').join('')+'</div>';
+  case 'herd':return '<div class="herdLine">'+repeat(6,i=>btn('beast',i,chip(has(i)?30:33)+'<span>'+(has(i)?4:2)+'</span>',pressed(i)+' aria-label="Место '+(i+1)+', '+(has(i)?'олень':'пингвин')+'"'))+'</div>';
+  case 'chest':return '<div class="treasure">'+chests.map((name,i)=>btn('boxPick',i,'<strong>'+name+'</strong>'+chip(8)+'<span>'+['В А','Не в А','Не в В'][i]+'</span>',pressed(i))).join('')+'</div>';
+ }
+}
+function renderTask(q){
+ if(!session.draft)session.draft=initialDraft(q);
+ const stage=$('theatre');
+ if(q.compact)stage.hidden=true;
+ if(q.task==='route'){
+  stage.hidden=false;stage.classList.add('steering');
+  stage.querySelector('.directions').remove();
+  stage.insertAdjacentHTML('beforeend','<div class="botStatus"></div>');
+ }
+ if(q.loop)stage.classList.add('loopScene');
+ $('playArea').innerHTML='<div class="activity enter mode-'+q.task+'"><div class="how"><span id="instruction">'+q.instruction+'</span><button data-act="clear" class="resetWork" aria-label="Сбросить ответ" title="Сбросить ответ">↺</button></div><div id="workpad" role="group" aria-labelledby="instruction"></div><div role="status" id="notice" class="sr"></div><div class="actions taskActions"><button class="hint" data-do="hint" aria-haspopup="dialog">'+getIcon('torch')+'Подсказка</button><button class="primary" data-act="submit" id="checkTask">Проверить '+getIcon('arrow')+'</button></div></div>';
+ updateTask();
+}
+function updateTask(redraw=true,focus){
+ const q=current(),d=session.draft;
+ if(redraw)$('workpad').innerHTML=taskMarkup(q,d);
+ const result=checkResult(q,d);
+ $('checkTask').disabled=!result.ready;
+ $('notice').textContent=result.label;
+ if(q.task==='multi')document.querySelectorAll('.switchItem').forEach((el,i)=>el.disabled=d.list.length===2&&!d.list.includes(i));
+ if(q.task==='route'){
+  const cells=routeCells(d),n=cells.at(-1),stars=Number(cells.includes(1))+Number(cells.includes(8));
+  $('bot').style.transform='translate('+100*(n%5-1)+'%,'+100*(Math.floor(n/5)-1)+'%)';
+  document.querySelectorAll('#theatre .matrix>span').forEach((el,i)=>el.classList.toggle('walked',cells.includes(i)));
+  document.querySelector('.botStatus').textContent='Звёзды '+stars+'/2   •   Шаги '+d.list.length+'/6';
+  $('notice').textContent='Столбец '+(n%5+1)+', ряд '+(Math.floor(n/5)+1)+'. '+document.querySelector('.botStatus').textContent;
+ }
+ if(q.task==='slider'){
+  $('duration').value=d.count;$('mins').textContent=result.label;
+  $('duration').setAttribute('aria-valuetext',result.label);
+ }
+ if(q.task==='counter'||q.task==='slider'){
+  const [min,max]=limits(q);
+  document.querySelector('.less').disabled=d.count<=min;
+  document.querySelector('.more').disabled=d.count>=max;
+  if(q.task==='counter'){
+   document.querySelector('.amount').textContent=d.count;
+   document.querySelector('#theatre .chain').classList.toggle('flying',!q.loop&&d.count>=3);
+   if(q.loop)drawStage(q);
+  }
+ }
+ if(focus){
+  const node=document.querySelector(focus);
+  if(node&&!node.disabled)focusNode(node);
+  else if(result.ready)focusNode($('checkTask'));
+ }
+ save();
+}
+function limits(q){return q.task==='slider'?[1,40]:q.loop?[1,6]:[0,8]}
+function place(i,j){
+ const d=session.draft,src=d.list.indexOf(i);
+ if(src>=0)d.list[src]=j<0?-1:d.list[j];
+ if(j>=0)d.list[j]=i;
+ d.selected=-1;
+}
+function toggleIn(a,i){const n=a.indexOf(i);if(n>=0)a.splice(n,1);else a.push(i);}
+function takeAction(k,i,keyboard=false){
+ if(session.phase!=='ask'||modal.open||!current().task)return;
+ const q=current(),d=session.draft,a=d.list;
+ let redraw=true,focus='[data-act="'+k+'"][data-index="'+i+'"]';
+ switch(k){
+  case 'clear':session.draft=initialDraft(q);focus='[data-act="clear"]';break;
+  case 'submit':return submitTask();
+  case 'letterKey':if(!a.includes(i))a.push(i);focus='.letterKey:not([disabled])';break;
+  case 'erase':a.splice(i,1);focus='.letterKey:not([disabled])';break;
+  case 'piece':d.selected=d.selected===i?-1:i;focus='.destination';break;
+  case 'destination':
+   if(d.selected!==-1)place(d.selected,i);
+   else if(a[i]!==-1)place(a[i],-1);
+   else{$('notice').textContent='Сначала выбери карточку.';return;}
+   focus='.piece:not([disabled])';break;
+  case 'switchItem':case 'paint':case 'beast':case 'fruit':
+   toggleIn(a,i);d.changed=true;
+   if(k==='paint'||k==='switchItem'){
+    const el=document.querySelector(focus);
+    el.setAttribute('aria-pressed',String(a.includes(i)));
+    if(k==='switchItem')el.firstElementChild.textContent=a.includes(i)?(q.task==='multi'?'✓':'×'):'';
+    redraw=false;
+   }
+   break;
+  case 'stepBot':
+   if(a.length>=6||shiftRobot(routeCells(d).at(-1),i)===null)return;
+   a.push(i);break;
+  case 'rewind':a.pop();break;
+  case 'boxPick':d.list=[i];break;
+  case 'less':case 'more':{
+   const [min,max]=limits(q);
+   d.count=Math.max(min,Math.min(max,d.count+(k==='less'?-1:1)));redraw=false;break;
+  }
+  case 'preview':{
+   const stage=$('theatre');stage.classList.add('loopScene');
+   stage.innerHTML='<div class="loopTest">'+chip(1)+'<div>'+repeat(d.count,i=>'<b style="--d:'+i+'">Хо! Хо!</b>')+'</div></div>';
+   $('notice').textContent='Хо! '.repeat(2*d.count);return;
+  }
+  default:return;
+ }
+ updateTask(redraw,keyboard?focus:null);
+}
+function taskKeys(e){
+ const q=current();
+ if(e.isComposing)return;
+ if(e.key==='Enter'&&(!e.target.closest('button')||e.target.matches('input'))){
+  e.preventDefault();
+  const next=Array.from(document.querySelectorAll('.entryBox')).find(f=>!f.value.trim());
+  if(next)next.focus();else submitTask();
+  return;
+ }
+ if(e.target.closest('input'))return;
+ if(q.task==='route'){
+  const idx=['ArrowUp','ArrowLeft','ArrowDown','ArrowRight'].indexOf(e.key);
+  if(idx>=0){e.preventDefault();takeAction('stepBot',idx);}
+  if(e.key==='Backspace'){e.preventDefault();takeAction('rewind',0);}
+ }
+ if(q.task==='word'){
+  const d=session.draft;
+  if(e.key==='Backspace'){e.preventDefault();if(d.list.length)takeAction('erase',d.list.length-1);}
+  const idx=[...q.letters].findIndex((c,i)=>!d.list.includes(i)&&e.key.toUpperCase()===c);
+  if(idx>=0){e.preventDefault();takeAction('letterKey',idx);}
+ }
+}
+document.addEventListener('input',e=>{
+ const f=e.target;
+ if(!f.closest('#workpad')||session.phase!=='ask')return;
+ const q=current(),d=session.draft;
+ if(f.id==='duration'){d.count=Number(f.value);updateTask(false);return;}
+ if(!f.matches('.entryBox'))return;
+ const i=+f.dataset.field;
+ const raw=q.format==='word'?f.value.replace(/[^А-Яа-яЁёЬь]/g,''):f.value.replace(/[^0-9]/g,'');
+ if(f.value!==raw)f.value=raw;
+ d.values[i]=raw;updateTask(false);
+ if(q.task==='time'&&i===0&&raw.length===2&&e.inputType!=='deleteContentBackward')$('field1').focus();
+});
+document.addEventListener('paste',e=>{
+ if(e.target.id!=='field0'||current().task!=='time')return;
+ const parts=e.clipboardData?.getData('text').trim().match(/^(\d{1,2})[:.](\d{1,2})$/);
+ if(parts){e.preventDefault();session.draft.values.splice(0,2,parts[1],parts[2]);updateTask();}
+});
+// Pointer capture keeps dragging local to the board. Taps and keyboard use the same placements.
+let holding=null,suppressUntil=0;
+function dropZone(e){
+ const hit=document.elementFromPoint(e.clientX,e.clientY);
+ return hit?.closest(holding.fruit?'[data-tray]':'[data-to],[data-bank]');
+}
+function releaseDrag(e,commit){
+ if(!holding||e&&e.pointerId!==holding.id)return;
+ const drag=holding;
+ if(drag.brush){suppressUntil=performance.now()+240;holding=null;return;}
+ if(drag.ghost){
+  drag.ghost.remove();drag.el.classList.remove('carried');
+  document.querySelector('.dropOver')?.classList.remove('dropOver');
+  suppressUntil=performance.now()+240;
+  if(commit&&session.phase==='ask'&&!modal.open&&drag.el.isConnected){
+   const t=dropZone(e);
+   if(t){
+    if(drag.fruit){
+     const a=session.draft.list;
+     if(a.includes(drag.index)!==!!Number(t.dataset.tray)){toggleIn(a,drag.index);session.draft.changed=true;}
+    }else place(drag.index,t.dataset.to===undefined?-1:Number(t.dataset.to));
+    updateTask();
+   }
+  }
+ }
+ holding=null;
+}
+document.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0||modal.open||session.phase!=='ask')return;
+ suppressUntil=0;
+ const square=e.target.closest('.paint');
+ if(square){
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  holding={el:square,id:e.pointerId,brush:true,x:e.clientX,y:e.clientY,light:square.getAttribute('aria-pressed')!=='true'};
+  square.setPointerCapture(e.pointerId);
+  takeAction('paint',+square.dataset.index);
+  return;
+ }
+ const el=e.target.closest('[data-piece],[data-fruit]');
+ if(!el||el.disabled)return;
+ const box=el.getBoundingClientRect();
+ holding={el,id:e.pointerId,x:e.clientX,y:e.clientY,box,fruit:el.hasAttribute('data-fruit'),index:Number(el.dataset.piece??el.dataset.fruit)};
+ el.setPointerCapture(e.pointerId);
+});
+document.addEventListener('pointermove',e=>{
+ const d=holding;
+ if(!d||e.pointerId!==d.id)return;
+ if(d.brush){
+  if(!d.el.isConnected||modal.open)return;
+  const dx=e.clientX-d.x,dy=e.clientY-d.y,n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/9));
+  for(let k=1;k<=n;k++){
+   const el=document.elementFromPoint(d.x+dx*k/n,d.y+dy*k/n)?.closest('.paint');
+   if(el&&(el.getAttribute('aria-pressed')==='true')!==d.light)takeAction('paint',+el.dataset.index);
+  }
+  d.x=e.clientX;d.y=e.clientY;
+  return;
+ }
+ if(!d.ghost){
+  if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<6)return;
+  d.ghost=d.el.cloneNode(true);
+  d.ghost.classList.add('lift');d.ghost.setAttribute('aria-hidden','true');
+  Object.assign(d.ghost.style,{width:d.box.width+'px',height:d.box.height+'px'});
+  document.body.appendChild(d.ghost);d.el.classList.add('carried');
+ }
+ d.ghost.style.left=e.clientX-d.box.width/2+'px';d.ghost.style.top=e.clientY-d.box.height/2+'px';
+ const t=dropZone(e);
+ document.querySelector('.dropOver')?.classList.remove('dropOver');
+ if(t)t.classList.add('dropOver');
+});
+document.addEventListener('pointerup',e=>releaseDrag(e,true));
+document.addEventListener('pointercancel',e=>releaseDrag(e,false));
+window.addEventListener('blur',()=>releaseDrag(null,false));
+document.addEventListener('click',e=>{
+ if(performance.now()<suppressUntil&&e.detail){e.preventDefault();e.stopImmediatePropagation();return;}
+ const el=e.target.closest('[data-act]');
+ if(el&&!el.disabled)takeAction(el.dataset.act,Number(el.dataset.index||0),e.detail===0);
+},true);
 
 const screenBox=$('screen'), modal=$('modal'), gem=document.querySelector('.xp');
 const getIcon=(id,cls='icon')=>`<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
@@ -1659,7 +2220,7 @@ function replay(){
  const t=$('theatre'),box=t.getBoundingClientRect();
  if(box.top<15||box.bottom>innerHeight)t.scrollIntoView({block:'center',behavior:effects.active?'smooth':'instant'});
 }
-const validPick=(id,n)=>Number.isInteger(n)&&n>=0&&n<questions[id].a.length;
+const validPick=(id,n)=>(n===-1&&!!questions[id].task)||Number.isInteger(n)&&n>=0&&n<questions[id].a.length;
 const pinOK=s=>typeof s==='string'&&s.length<=4&&new Set(s).size===s.length&&[...s].every(n=>'2479'.includes(n));
 function play(kind){
  if(!sound||!soundOK)return;
@@ -1701,11 +2262,11 @@ fullButton.onclick=async()=>{
 document.addEventListener('fullscreenchange',updateFull);
 document.addEventListener('webkitfullscreenchange',updateFull);
 function save(){
- try{sessionStorage.setItem('kiberone.winter.30.v1',JSON.stringify(session));}catch{}
+ try{sessionStorage.setItem('kiberone.winter.30.v2',JSON.stringify(session));}catch{}
 }
 function load(){
  try{
-  const s=JSON.parse(sessionStorage.getItem('kiberone.winter.30.v1'));
+  const s=JSON.parse(sessionStorage.getItem('kiberone.winter.30.v2'));
   if(!s||!Array.isArray(s.ids)||!s.ids.length||new Set(s.ids).size!==s.ids.length||!s.ids.every(id=>fullDeck.includes(id))||!Number.isInteger(s.pos)||s.pos<0||s.pos>=s.ids.length||!screens.includes(s.phase)||!Array.isArray(s.order)||s.order.length!==4||![0,1,2,3].every(n=>s.order.includes(n))||s.picks===null||typeof s.picks!=='object')return false;
   if(!pinOK(s.code))return false;
   if(s.retry&&(!s.original||!s.previous||!fullDeck.every(id=>validPick(id,s.original[id])&&validPick(id,s.previous[id]))))return false;
@@ -1714,13 +2275,14 @@ function load(){
   const at=s.pos+(s.phase==='ask'?0:1);
   if(!s.ids.every((id,i)=>i<at?validPick(id,s.picks[id]):s.picks[id]===undefined))return false;
   if(s.phase==='end'&&at!==s.ids.length)return false;
+  if(!s.responses||!s.firstResponses)return false;
   session=s;return true;
  }catch{return false;}
 }
 function start(ids=fullDeck,retry=false,first=false){
  clearTimeout(pending);
  const previous=retry?report():{},original=retry?(session.original||previous):null;
- session={ids:[...ids],pos:0,code:'',phase:'ask',picks:{},previous,original,order:[0,1,2,3],retry,mix:!first};
+ session={draft:null,responses:retry?{...session.responses}:{},firstResponses:retry?{...(session.retry?session.firstResponses:session.responses)}:{},ids:[...ids],pos:0,code:'',phase:'ask',picks:{},previous,original,order:[0,1,2,3],retry,mix:!first};
  if(!first)session.order=shuffle(session.order);
  render(!first);
 }
@@ -1746,7 +2308,7 @@ function render(moveFocus=true){
  screenBox.innerHTML=`<div class="scene enter">${art(q.pic)}<div class="prompt"><p class="topic"><span class="subject">${subjects[q.kind]}</span><span>${q.topic}</span></p><h2 tabindex="-1" id="question" aria-describedby="${q.details?'details':'counter'}" class="${q.text.length>126?'long':''}">${q.text}</h2>${q.details?`<p class="sr" id="details">${q.details}</p>`: ''}</div></div><div id="theatre"></div><div id="playArea"></div>`;
  drawStage(q);
  if(session.phase==='explain')return feedback(false);
- if(q.pin){renderVault();}else
+ if(q.task){renderTask(q);}else if(q.pin){renderVault();}else
  $('playArea').innerHTML=`<div role="group" aria-labelledby="question" class="choices enter">${session.order.map((index,i)=>`<button class="option" data-pick="${i}" aria-keyshortcuts="${i+1}"><span class="key">${i+1}</span>${q.code?`<code>${q.a[index]}</code>`:`<span>${q.a[index]}</span>`}</button>`).join('')}</div>
  <div class="actions"><button class="hint" data-do="hint" aria-haspopup="dialog">${getIcon('torch')}Подсказка</button>
  <span class="shortcuts" aria-hidden="true">${getIcon('keyboard')} Клавиши 1–4 для ответа</span></div>`;
@@ -1787,13 +2349,18 @@ function submitPin(){
  mark(codes.indexOf(session.code),-1);
 }
 function select(pos){
- if(session.phase!=='ask'||modal.open||!Number.isInteger(pos)||pos<0||pos>3||current().pin)return;
+ if(session.phase!=='ask'||modal.open||!Number.isInteger(pos)||pos<0||pos>3||current().pin||current().task)return;
  mark(session.order[pos],pos);
 }
 function mark(p,pos){
  const q=current(),right=p===q.correct;
  session.phase='mark';session.picks[session.ids[session.pos]]=p;save();
  const rows=document.querySelectorAll('.option');
+ if(q.task){
+  const area=$('playArea');
+  area.querySelectorAll('button,input').forEach(el=>el.disabled=true);
+  area.querySelector('.activity').classList.add(right?'confirmed':'incorrectMove');
+ }
  if(q.pin){document.querySelectorAll('#playArea button').forEach(b=>b.disabled=true);$('theatre').classList.add(right?'rightPin':'badPin');}
  for(const [i,row] of rows.entries()){
   row.disabled=true;
@@ -1806,7 +2373,7 @@ function mark(p,pos){
  play(right);hud();
  if(right){
    gem.classList.remove('pop');void gem.offsetWidth;gem.classList.add('pop');
-   effects.award(q.pin?$('unlock'):rows[pos],gem.querySelector('svg'));
+   effects.award(q.task?$('checkTask'):q.pin?$('unlock'):rows[pos],gem.querySelector('svg'));
    effects.cheer(earned());
  }
  pending=setTimeout(()=>{session.phase='explain';save();feedback(true);},effects.active?440:100);
@@ -1817,6 +2384,7 @@ function feedback(focus){
  $('playArea').innerHTML=`<div class="feedback enter ${good?'correct':'incorrect'}" role="region" aria-label="Разбор ответа" tabindex="-1">
  <div class="feedbackCard" aria-live="polite">
  <div class="scoreline"><span class="badge">${getIcon(good?'check':'close')}${good?(q.pin?'Сейф открыт!':'Верно!'):'Разберёмся!'}</span><span class="bonus">${good?'+10 XP':''}</span></div>
+ ${!good&&q.task?'<p class="submitted">Твой ответ — '+responseText(q,p,session.responses[session.ids[session.pos]])+'</p>':''}
  <p class="rightAnswer">${good?'':'<span class="answerTag">Верный ответ</span>'}${q.a[q.correct]}</p>
  <p class="reason">${explain(q,p)}</p>
  </div>
@@ -1832,7 +2400,7 @@ function feedback(focus){
 function next(){
  if(session.phase!=='explain'||modal.open)return;
  if(session.pos+1>=session.ids.length){session.phase='end';render();return;}
- session.pos++;session.code='';session.phase='ask';
+ session.pos++;session.draft=null;session.code='';session.phase='ask';
  if(session.mix) session.order=shuffle([0,1,2,3]);
  render();
 }
@@ -1873,7 +2441,8 @@ function rules(){
  popup(`<h2 id="modalHeading" class="modalTitle">${getIcon('book')} Правила</h2>
  <p>В КиберВан наступает Новый год! Пройди <strong>30 испытаний</strong> и открой сейф со звездой для ёлки. Тебя ждут киберзащита, задачи из жизни школы KIBERone и логические головоломки.</p>
  <p>За верный ответ получишь <strong>10 XP</strong> и картинку. Собери три коллекции и набери <strong>300 XP</strong>!</p>
- <p>Нажми на ответ или выбери его клавишей <strong>1–4</strong>. Чтобы открыть сейф, набери код и нажми <strong>«Открыть»</strong>. После решения нажми <strong>Enter</strong>, чтобы продолжить.</p>
+ <p><strong>Впиши ответ, собери слово или передвинь предметы.</strong> Карточку можно перетащить или нажать на неё, а потом на нужное место. Нажми «Проверить», когда закончишь.</p>
+ <p>В вопросах с одним ответом жми на вариант или клавишу <strong>1–4</strong>. Для робота используй стрелки. В финале набери код и нажми «Открыть». После разбора нажми «Дальше» или <strong>Enter</strong>.</p>
  <p>У двух Михаилов разные позывные — <strong>Пиксель</strong> и <strong>Байт</strong>. За каждого героя можно играть всей командой.</p>
  <p>Время не ограничено. Подсказки бесплатны. После финала можно исправить ошибки и собрать всю коллекцию.</p>
  <div class="switchSetting"><label><input id="animations" type="checkbox" ${effects.active?'checked':''}>Анимации</label>
@@ -1897,12 +2466,12 @@ function readSource(){
 function review(i){
  const id=fullDeck[i],p=report()[id],q=questions[id],right=p===q.correct;
  popup(`<h2 id="modalHeading">Задача ${i+1} из ${fullDeck.length}</h2>
- <p><strong>${q.text}</strong></p><div id="recap"></div><p>${q.details||''}</p><p class="reviewline ${right?'':'bad'}"><b>Твой ответ</b><br>${q.a[p]}</p>
+ <p><strong>${q.text}</strong></p><div id="recap"></div><p>${q.details||''}</p><p class="reviewline ${right?'':'bad'}"><b>Твой ответ</b><br>${responseText(q,p,session.responses[id])}</p>
  ${right?'':`<p class="reviewline"><b>Верный ответ</b><br>${q.a[q.correct]}</p>`}
- ${session.retry&&p!==session.original[id]?`<p class="reviewline bad"><b>Первый ответ</b><br>${q.a[session.original[id]]}</p>`:''}
+ ${session.retry&&p!==session.original[id]?`<p class="reviewline bad"><b>Первый ответ</b><br>${responseText(q,session.original[id],session.firstResponses[id])}</p>`:''}
  <p>${explain(q,p)}</p>${q.cyber?referenceLink(q):''}
  <button class="primary" data-do="close">К результатам</button>`);
- if(q.scene==='vacuum'||q.scene==='pixels'||q.scene==='points') {const t=$('recap');t.className='stage '+q.scene;t.innerHTML=stageMarkup(q); }
+ if(q.scene==='vacuum'||q.scene==='pixels'||q.scene==='points') {const t=$('recap');t.className='stage '+q.scene;t.innerHTML=stageMarkup(q);if(q.scene==='vacuum')t.querySelector('.directions').remove(); }
 }
 $('rulesBtn').onclick=rules;
 $('leaveModal').onclick=closePopup;
@@ -1930,6 +2499,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||modal.open||e.repeat)return;
+ if(session.phase==='ask'&&current().task){taskKeys(e);return;}
  if(session.phase==='ask'&&current().pin){
   if(/^[2479]$/.test(e.key)){e.preventDefault();addPin(e.key);}
   else if(e.key==='Backspace'){e.preventDefault();undoPin();}
