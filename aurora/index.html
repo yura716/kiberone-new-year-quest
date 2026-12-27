@@ -3535,6 +3535,8 @@ function showTurn(){
  $('turnBtn').innerHTML=chip(end?10:shared?25:members[group[0]].icon+24)+'<span class="turnWho"><small>'+title+'</small><span class="teamName">'+label+'</span></span><span class="turnArrow" aria-hidden="true">⌄</span>';
  $('turnBtn').setAttribute('aria-label',title+'. '+label+'. Посмотреть команду');
 }
+const typingURL=location.protocol==='file:'?'Снегобой-Северное-сияние.html':'typing/';
+const typingLink=`<a class="otherGame" href="${typingURL}">Тренажёр печати «Снегобой» →</a>`;
 function teamList(){
  const answers=report();
  const cards=members.map((p,i)=>{
@@ -3547,7 +3549,7 @@ function teamList(){
  const sharedScore=endCases.filter(id=>answers[id]===questions[id].correct).length;
  popup(`<h2 id="modalHeading">${team}</h2><p>Каждый ведёт два расследования. Ещё два дела раскройте вместе.</p><div class="teamList">${cards}</div>
  <div class="together">${chip(25)}<span>Общие дела</span><strong>${sharedScore} из 2</strong></div>
- <p class="teamTip">За каждое раскрытое дело команда получает 10 XP. Повторные попытки бесплатные.</p><button class="primary" data-do="close">К игре</button>`);
+ <p class="teamTip">За каждое раскрытое дело команда получает 10 XP. Повторные попытки бесплатные.</p><button class="primary" data-do="close">К игре</button>${typingLink}`);
 }
 $('turnBtn').onclick=teamList;
 $('teamBtn').insertAdjacentHTML('afterbegin',chip(28));
@@ -3735,6 +3737,7 @@ function finish(focus){
  <div class="shelves">${shelf(0,answers)}${shelf(1,answers)}${shelf(2,answers)}</div>
  <p class="sub">${perfect?'Нажми на картинку, чтобы посмотреть решение.':'Нажми на картинку с крестиком, чтобы решить одно дело ещё раз.'}</p>
  <div class="actions"><button class="${perfect?'primary':'again'}" data-do="confirm">Пройти заново</button></div>
+ ${typingLink}
  </div>`;
  if(focus){window.scrollTo(0,0);focusNode(document.querySelector('.finish'));effects.finale(document.querySelector('.artBox'));}
 }
